@@ -36,7 +36,7 @@
     "esbuild": "0.28.0",
     "tsx": "4.22.3",
     "typescript": "6.0.3",
-    "web-ext": "10.3.0"
+    "web-ext": "10.4.0"
   },
   "dependencies": {
     "md5": "2.3.0"
