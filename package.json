@@ -1,24 +1,41 @@
 {
   "name": "freshrss-checker",
-  "description": "Shows unread count for FreshRSS",
   "version": "3.1.2",
-  "author": "Brawl345",
+  "description": "Shows unread count for FreshRSS",
   "license": "Unlicense",
+  "author": "Brawl345",
   "repository": {
     "url": "https://github.com/Brawl345/FreshRSS-Checker"
   },
-  "main": "source/service-worker.js",
   "type": "module",
+  "main": "source/service-worker.js",
   "scripts": {
     "dev": "tsx build.ts",
     "build": "cross-env NODE_ENV=\"production\" tsx build.ts",
     "start:chrome": "web-ext run -t chromium",
     "start:firefox": "web-ext run --no-reload -t firefox-desktop",
     "lint:types": "tsc --project tsconfig.json",
-    "lint:code": "biome lint",
+    "lint:code": "oxlint",
     "lint:web-ext": "npm run build && web-ext lint",
     "web-ext:build": "npm run build && web-ext build --overwrite-dest",
-    "web-ext:upload": "npm run web-ext:build && web-ext sign --channel=listed"
+    "web-ext:upload": "npm run web-ext:build && web-ext sign --channel=listed",
+    "lint:code-fix": "oxlint --fix",
+    "format": "oxfmt",
+    "lint:format": "oxfmt --check"
+  },
+  "dependencies": {
+    "md5": "2.3.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.42",
+    "@types/node": "25.9.1",
+    "cross-env": "10.1.0",
+    "esbuild": "0.28.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsx": "4.22.3",
+    "typescript": "6.0.3",
+    "web-ext": "10.3.0"
   },
   "webExt": {
     "sourceDir": "./public/",
@@ -27,18 +44,5 @@
         "about:debugging#/runtime/this-firefox"
       ]
     }
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.16",
-    "@types/chrome": "0.1.42",
-    "@types/node": "25.9.1",
-    "cross-env": "10.1.0",
-    "esbuild": "0.28.0",
-    "tsx": "4.22.3",
-    "typescript": "6.0.3",
-    "web-ext": "10.3.0"
-  },
-  "dependencies": {
-    "md5": "2.3.0"
   }
 }
