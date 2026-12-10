@@ -1,6 +1,7 @@
 import {
   ALARM_ID,
   BadgeColor,
+  FEVER_API_PATH,
   type FreshRSSApiResponse,
   LocalStorageKey,
   MenuItem,
@@ -26,7 +27,7 @@ export const checkFeeds = async () => {
     setBadge(BadgeColor.Warning, '!');
     return;
   }
-  const api = `${url}api/fever.php?api&unread_item_ids`;
+  const api = `${url}${FEVER_API_PATH}?api&unread_item_ids`;
   const formData = new FormData();
   formData.append('api_key', apiKey);
 

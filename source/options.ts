@@ -1,5 +1,12 @@
 import md5 from 'md5';
-import { LocalStorageKey, MessageVariant, type Options, supportsSidebar } from './constants';
+import {
+  FEVER_API_PATH,
+  LocalStorageKey,
+  MessageVariant,
+  normalizeUrl,
+  type Options,
+  supportsSidebar,
+} from './constants';
 import { defaults, getOptions } from './storage.js';
 
 const i18n = {
@@ -8,6 +15,7 @@ const i18n = {
   urlLabel: chrome.i18n.getMessage('options_freshRssUrlLabel'),
   urlPlaceholder: chrome.i18n.getMessage('options_freshRssUrlPlaceholder'),
   urlHelp: chrome.i18n.getMessage('options_freshRssUrlHelp'),
+  urlTest: chrome.i18n.getMessage('options_freshRssUrlTest'),
   usernameLabel: chrome.i18n.getMessage('options_freshRssUsernameLabel'),
   usernamePlaceholder: chrome.i18n.getMessage('options_freshRssUsernamePlaceholder'),
   passwordLabel: chrome.i18n.getMessage('options_freshRssPasswordLabel'),
@@ -29,7 +37,8 @@ const HTML = {
   title: document.querySelector('#title') as HTMLHeadingElement,
   urlLabel: document.querySelector('label[for="url"]') as HTMLLabelElement,
   url: document.querySelector('#url') as HTMLInputElement,
-  urlHelp: document.querySelector('#url-help') as HTMLParagraphElement,
+  urlHelp: document.querySelector('#url-help-text') as HTMLSpanElement,
+  urlTest: document.querySelector('#url-test') as HTMLAnchorElement,
   usernameLabel: document.querySelector('label[for="username"]') as HTMLLabelElement,
   username: document.querySelector('#username') as HTMLInputElement,
   passwordLabel: document.querySelector('label[for="password"]') as HTMLLabelElement,
@@ -68,6 +77,23 @@ const setHostResetMessage = (variant: MessageVariant, text: string) => {
   HTML.hostResetMessage.className = variant;
   HTML.hostResetMessage.style.display = 'block';
   setTimeout(clearHostResetMessage, 2500);
+};
+
+const updateUrlTestLink = () => {
+  let apiUrl: URL | undefined;
+  try {
+    apiUrl = new URL(`${FEVER_API_PATH}?api`, normalizeUrl(HTML.url.value.trim()));
+  } catch {
+    apiUrl = undefined;
+  }
+
+  if (apiUrl && (apiUrl.protocol === 'http:' || apiUrl.protocol === 'https:')) {
+    HTML.urlTest.href = apiUrl.href;
+    HTML.urlTest.hidden = false;
+  } else {
+    HTML.urlTest.removeAttribute('href');
+    HTML.urlTest.hidden = true;
+  }
 };
 
 const restoreOptions = async () => {
@@ -121,7 +147,7 @@ const saveOptions = async (event: SubmitEvent) => {
         }
         case 'url': {
           // @ts-expect-error don't bother
-          userOptions[key as keyof Options] = htmlElement.value.replace(/\/?$/, '/');
+          userOptions[key as keyof Options] = normalizeUrl(htmlElement.value);
           break;
         }
         default: {
@@ -174,6 +200,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   HTML.urlLabel.textContent = i18n.urlLabel;
   HTML.url.placeholder = i18n.urlPlaceholder;
   HTML.urlHelp.textContent = i18n.urlHelp;
+  HTML.urlTest.textContent = `(${i18n.urlTest})`;
   HTML.usernameLabel.textContent = i18n.usernameLabel;
   HTML.username.placeholder = i18n.usernamePlaceholder;
   HTML.passwordLabel.textContent = i18n.passwordLabel;
@@ -193,6 +220,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   await restoreOptions();
+  updateUrlTestLink();
+  HTML.url.addEventListener('input', updateUrlTestLink);
   await reloadHostsTextField();
   document.addEventListener('submit', saveOptions);
   HTML.removePermissionsBtn.addEventListener('click', removeHostPermissions);

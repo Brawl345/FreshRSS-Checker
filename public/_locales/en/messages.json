@@ -33,6 +33,9 @@
   "options_freshRssUrlHelp": {
     "message": "The API must be accessible under /api/fever.php."
   },
+  "options_freshRssUrlTest": {
+    "message": "Test"
+  },
   "options_freshRssUsernameLabel": {
     "message": "Username"
   },

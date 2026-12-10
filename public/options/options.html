@@ -56,8 +56,18 @@
         margin-bottom: 25px;
       }
 
-      #save {
-        justify-self: end;
+      #actions {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 15px;
+      }
+
+      @media (max-width: 480px) {
+        #actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
       }
 
       textarea {
@@ -99,7 +109,10 @@
       <div>
         <label for="url">__options_freshRssUrlLabel__</label>
         <input type="url" id="url" name="url" placeholder="__options_freshRssUrlPlaceholder__" required />
-        <p id="url-help">__options_freshRssUrlHelp__</p>
+        <p id="url-help">
+          <span id="url-help-text">__options_freshRssUrlHelp__</span>
+          <a id="url-test" target="_blank" rel="noopener noreferrer" hidden>(__options_freshRssUrlTest__)</a>
+        </p>
       </div>
 
       <div>
@@ -142,9 +155,10 @@
         __options_sidebarLabel__
       </label>
 
-      <button id="save" type="submit">__options_save__</button>
-
-      <span id="message">__MSG__</span>
+      <div id="actions">
+        <button id="save" type="submit">__options_save__</button>
+        <span id="message">__MSG__</span>
+      </div>
     </form>
 
     <hr />
