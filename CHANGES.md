@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.3
+
+- Add a "test" link in the settings to check whether the entered URL works
+- Update dependencies
+
 ## 3.1.2
 
 - Fix instances using a custom port (e.g. local IPs) not working in Firefox
